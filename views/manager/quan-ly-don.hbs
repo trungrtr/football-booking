@@ -1,0 +1,141 @@
+<!-- Manager Header -->
+{{> manager-header}}
+
+<div style="background-color: #f0f2f5; min-height: 100vh; padding: 40px 20px; font-family: 'Segoe UI', Tahoma, sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        
+        <!-- Tiêu đề trang -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <div>
+                <h1 style="color: #1a202c; font-size: 2.2rem; margin: 0;">Quản lý đơn đặt sân</h1>
+                <p style="color: #718096; margin: 5px 0 0 0;">Xét duyệt và theo dõi lịch đặt sân của hệ thống</p>
+            </div>
+            <div style="background: white; padding: 10px 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); font-weight: bold; color: #27ae60;">
+                🟢 Đang hoạt động
+            </div>
+        </div>
+
+        <!-- Lưới danh sách đơn đặt sân -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px;">
+            
+            {{#each danhSachDon}}
+            <!-- Thẻ đơn hàng (Card) -->
+            <div class="order-card" id="card-{{this.MaDon}}" style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: 0.3s; border: 1px solid #e2e8f0;">
+                
+                <!-- Phần đầu thẻ: Tên sân & Trạng thái -->
+                <div style="padding: 20px; border-bottom: 1px dashed #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="margin: 0; color: #2d3748; font-size: 1.1rem;">🏟️ {{this.TenSan}}</h3>
+                    <span class="status-badge" data-status="{{this.TrangThaiDon}}" style="padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">
+                        {{this.TrangThaiDon}}
+                    </span>
+                </div>
+
+                <!-- Phần thân thẻ: Thông tin chi tiết -->
+                <div style="padding: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <small style="color: #a0aec0; font-weight: 600; text-transform: uppercase;">Người đặt</small>
+                        <div style="font-size: 1.05rem; font-weight: bold; color: #1a202c;">👤 {{this.NguoiDat}}</div>
+                        <div style="color: #718096; font-size: 0.9rem;">📞 {{this.SoDienThoai}}</div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                        <div style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                            <small style="color: #a0aec0; display: block; margin-bottom: 3px;">Ngày đá</small>
+                            <span style="font-weight: bold; color: #2c3e50;">📅 {{this.NgayDat}}</span>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                            <small style="color: #a0aec0; display: block; margin-bottom: 3px;">Khung giờ</small>
+                            <span style="font-weight: bold; color: #e67e22;">⏰ {{this.GioBatDau}}</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: #718096; font-size: 0.9rem;">Tiền cọc (50%):</span>
+                        <span style="font-size: 1.3rem; font-weight: bold; color: #27ae60;" class="money-format">{{this.TongTien}}</span>
+                    </div>
+                </div>
+
+                <!-- Phần đuôi thẻ: Nút Hành động (Chỉ hiện khi đơn đang Chờ Duyệt hoặc ChoThanhToan) -->
+                <div class="action-buttons" style="padding: 15px 20px; background: #f8fafc; display: flex; gap: 10px;">
+                    <button onclick="xuLyDon('{{this.MaDon}}', 'chap_nhan')" style="flex: 1; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='#219653'" onmouseout="this.style.background='#27ae60'">
+                        ✓ Chấp nhận
+                    </button>
+                    <button onclick="xuLyDon('{{this.MaDon}}', 'tu_choi')" style="flex: 1; padding: 12px; background: #e74c3c; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='#c0392b'" onmouseout="this.style.background='#e74c3c'">
+                        ✕ Từ chối
+                    </button>
+                </div>
+
+            </div>
+            {{/each}}
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Ảo thuật CSS để đổi màu tự động cho các Badge trạng thái */
+    .status-badge[data-status="ChoThanhToan"], 
+    .status-badge[data-status="Chờ Duyệt"] {
+        background-color: #fff3cd; color: #856404;
+    }
+    .status-badge[data-status="Đã Duyệt"] {
+        background-color: #d4edda; color: #155724;
+    }
+    .status-badge[data-status="Từ Chối"] {
+        background-color: #f8d7da; color: #721c24;
+    }
+
+    /* Ẩn nút hành động nếu đơn đã xử lý xong */
+    .status-badge[data-status="Đã Duyệt"] {
+        pointer-events: none;
+    }
+</style>
+
+<script>
+    // Định dạng tiền tệ VNĐ cực nét
+    document.querySelectorAll('.money-format').forEach(el => {
+        let tien = parseInt(el.innerText) / 2; // Cọc 50%
+        el.innerText = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(tien);
+    });
+
+    // Hàm gọi API ngầm (Không làm giật trang)
+    async function xuLyDon(maDon, hanhDong) {
+        if (!confirm(`Bạn chắc chắn muốn ${hanhDong === 'chap_nhan' ? 'CHẤP NHẬN' : 'TỪ CHỐI'} đơn này?`)) return;
+
+        try {
+            // Bắn tín hiệu về Controller
+            const response = await fetch('/manager/duyet-don', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ maDon: maDon, hanhDong: hanhDong })
+            });
+
+            const data = await response.json();
+            
+            if (data.success) {
+                // UI Magic: Thay đổi giao diện trực tiếp mà không cần F5
+                const card = document.getElementById(`card-${maDon}`);
+                const badge = card.querySelector('.status-badge');
+                const actionBox = card.querySelector('.action-buttons');
+                
+                const trangThaiMoi = hanhDong === 'chap_nhan' ? 'Đã Duyệt' : 'Từ Chối';
+                
+                // Cập nhật nhãn và màu sắc
+                badge.innerText = trangThaiMoi;
+                badge.setAttribute('data-status', trangThaiMoi);
+                
+                // Ẩn đi 2 nút bấm (Vì đã duyệt xong rồi)
+                actionBox.style.display = 'none';
+                
+                // Tạo viền sáng để báo hiệu thành công
+                card.style.borderColor = hanhDong === 'chap_nhan' ? '#27ae60' : '#e74c3c';
+                card.style.boxShadow = hanhDong === 'chap_nhan' ? '0 0 15px rgba(39, 174, 96, 0.3)' : '0 0 15px rgba(231, 76, 60, 0.3)';
+            } else {
+                alert(data.message);
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Lỗi kết nối đến máy chủ!");
+        }
+    }
+</script>

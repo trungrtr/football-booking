@@ -1,0 +1,37 @@
+<!-- Admin Header -->
+<header class="admin-header">
+    <div class="admin-header-content">
+        <!-- Logo và Breadcrumb -->
+        <div class="admin-header-left">
+            <div class="admin-logo">
+                <i class="fas fa-futbol"></i>
+                <span>MVP Admin</span>
+            </div>
+            {{#if (eq title 'Quản lý sân - MVP Booking')}}
+                <div class="admin-breadcrumb">
+                    <a href="/admin/dashboard" class="breadcrumb-item">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Quay lại Dashboard</span>
+                    </a>
+                </div>
+            {{/if}}
+        </div>
+
+        <!-- User Actions -->
+        <div class="admin-user-actions">
+            <div class="admin-user-info">
+                <div class="admin-user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="admin-user-details">
+                    <span class="admin-user-name">{{user.HoTen}}</span>
+                    <span class="admin-user-role">{{user.VaiTro}}</span>
+                </div>
+            </div>
+            <a href="/dang-xuat" class="admin-logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Đăng xuất</span>
+            </a>
+        </div>
+    </div>
+</header>

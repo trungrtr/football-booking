@@ -1,0 +1,243 @@
+<div style="background-color: #f8f9fa; min-height: 100vh; padding: 40px 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 40px; padding: 0 20px;">
+
+        <!-- ========================================== -->
+        <!-- CỘT TRÁI: FORM ĐẶT SÂN (FLEX: 7)           -->
+        <!-- ========================================== -->
+        <div style="flex: 7;">
+            <p style="color: #27ae60; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; margin: 0 0 5px 0;">Thông tin đặt sân</p>
+            <h2 style="color: #1a202c; font-size: 2rem; margin: 0 0 30px 0;">Gửi yêu cầu đặt sân</h2>
+
+            <form action="/booking" method="POST" style="display: flex; flex-direction: column; gap: 25px;">
+                
+                <!-- Thanh báo Sân Đã Chọn (Đã fix lỗi lặp) -->
+                <div style="background-color: #e8f5e9; border-radius: 8px; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="color: #2c3e50; font-weight: 600; font-size: 0.9rem;">SÂN BẠN CHỌN</span>
+                    <span style="color: #27ae60; font-weight: 800; font-size: 1rem; text-transform: uppercase;">{{thongTinSan.TenSan}}</span>
+                </div>
+
+                <!-- ⚡ ỐNG DẪN NGẦM: Gửi đúng mã sân (VD: S01) -->
+                <input type="hidden" name="maSan" id="maSanInput" value="{{thongTinSan.MaSan}}">
+
+                <!-- Block: Người đặt -->
+                <div>
+                    <p style="font-size: 0.85rem; font-weight: 600; color: #a0aec0; text-transform: uppercase; margin-bottom: 15px;">Người đặt</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <label style="display: block; font-size: 0.9rem; color: #4a5568; margin-bottom: 8px;">Họ và tên</label>
+                            <input type="text" name="hoTen" value="{{user.HoTen}}" style="width: 100%; padding: 14px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 1rem; color: #2d3748; outline: none; box-sizing: border-box;">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 0.9rem; color: #4a5568; margin-bottom: 8px;">Số điện thoại</label>
+                            <input type="text" name="soDienThoai" value="{{user.SoDienThoai}}" style="width: 100%; padding: 14px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 1rem; color: #2d3748; outline: none; box-sizing: border-box;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- BLOCK: LỊCH ĐÁ & LOGIC TÍNH TIỀN           -->
+                <!-- ========================================== -->
+                <div>
+                    <p style="font-size: 0.85rem; font-weight: 600; color: #a0aec0; text-transform: uppercase; margin-bottom: 15px;">Lịch đá của bạn</p>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+                        <!-- Ngày đá -->
+                        <div>
+                            <label style="display: block; font-size: 0.9rem; color: #4a5568; margin-bottom: 8px;">Ngày đá</label>
+                            <input type="date" name="ngayDat" required style="width: 100%; padding: 14px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 1rem; color: #2d3748; outline: none; background: white; box-sizing: border-box;">
+                        </div>
+                        <!-- Thời lượng -->
+                        <div>
+                            <label style="display: block; font-size: 0.9rem; color: #4a5568; margin-bottom: 8px;">Thời lượng</label>
+                            <div style="display: flex; gap: 10px;">
+                                <label class="smart-btn" style="flex: 1;">
+                                    <input type="radio" name="thoiLuong" value="1" data-duration="1">
+                                    <div class="btn-content">1h</div>
+                                </label>
+                                <label class="smart-btn" style="flex: 1;">
+                                    <input type="radio" name="thoiLuong" value="1.5" data-duration="1.5" checked>
+                                    <div class="btn-content">1.5h</div>
+                                </label>
+                                <label class="smart-btn" style="flex: 1;">
+                                    <input type="radio" name="thoiLuong" value="2" data-duration="2">
+                                    <div class="btn-content">2h</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ⚡ SA BÀN GIỜ BẮT ĐẦU (Dữ liệu ĐỘNG từ Database) -->
+                    <div>
+                        <label style="display: block; font-size: 0.9rem; color: #4a5568; margin-bottom: 10px;">Chọn giờ bắt đầu (Giá lấy tự động từ Hệ thống)</label>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                            
+                            <!-- Vòng lặp đẻ ra N khung giờ có trong SQL -->
+                            {{#each danhSachKhungGio}}
+                            <label class="smart-btn">
+                                <input type="radio" name="maKhungGio" value="{{this.MaKhungGio}}" data-baseprice="{{this.GiaTien}}" {{#if @first}}checked{{/if}}>
+                                <div class="btn-content">
+                                    <span style="font-weight: bold; font-size: 1.1rem;">{{this.GioBatDau}}</span>
+                                    <small style="display: block; font-size: 0.75rem; color: #7f8c8d;">
+                                        Đến {{this.GioKetThuc}}
+                                    </small>
+                                </div>
+                            </label>
+                            {{/each}}
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bảng giá Highlight (Nhảy số tự động) -->
+                <div style="background-color: #1e874b; border-radius: 12px; padding: 25px; display: flex; justify-content: space-between; color: white; transition: 0.3s; box-shadow: 0 10px 20px rgba(30, 135, 75, 0.2);">
+                    <div>
+                        <p style="margin: 0 0 5px 0; font-size: 0.85rem; font-weight: 600; opacity: 0.9;">TỔNG GIÁ SÂN</p>
+                        <h3 id="hienThiGiaSan" style="margin: 0; font-size: 2.2rem;">--</h3>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="margin: 0 0 5px 0; font-size: 0.85rem; font-weight: 600; opacity: 0.9;">CỌC TRƯỚC (50%)</p>
+                        <h3 id="hienThiCoc" style="margin: 0; font-size: 1.6rem; color: #a7f3d0;">--</h3>
+                    </div>
+                </div>
+
+                <!-- ⚡ Ống dẫn ngầm: Đưa giá tiền thực tế về Backend -->
+                <input type="hidden" name="giaTaiThoiDiem" id="inputGiaSan" value="0">
+
+                <!-- Block: Phương thức thanh toán -->
+                <div>
+                    <p style="font-size: 0.85rem; font-weight: 600; color: #a0aec0; text-transform: uppercase; margin-bottom: 15px;">Phương thức thanh toán</p>
+                    
+                    <label class="payment-card">
+                        <input type="radio" name="phuongThuc" value="coc50" checked>
+                        <div class="card-content">
+                            <div class="icon-box" style="background: #e1f5fe; color: #0288d1;">💳</div>
+                            <div class="text-info">
+                                <h4>Đặt cọc 50%</h4>
+                                <p>Thanh toán phần còn lại tại sân</p>
+                            </div>
+                            <div class="check-circle"></div>
+                        </div>
+                    </label>
+
+                    <label class="payment-card">
+                        <input type="radio" name="phuongThuc" value="full">
+                        <div class="card-content">
+                            <div class="icon-box" style="background: #f3e5f5; color: #8e24aa;">💵</div>
+                            <div class="text-info">
+                                <h4>Thanh toán toàn bộ</h4>
+                                <p>Thanh toán 100% ngay khi đặt</p>
+                            </div>
+                            <div class="check-circle"></div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Block: Ghi chú -->
+                <div>
+                    <p style="font-size: 0.85rem; font-weight: 600; color: #a0aec0; text-transform: uppercase; margin-bottom: 15px;">Ghi chú (Tùy chọn)</p>
+                    <textarea name="ghiChu" placeholder="Ví dụ: cần bơm bóng, mang theo áo bib..." style="width: 100%; height: 100px; padding: 15px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 1rem; color: #2d3748; outline: none; box-sizing: border-box; resize: none; font-family: inherit;"></textarea>
+                </div>
+
+                <!-- Nút Submit -->
+                <button type="submit" style="width: 100%; padding: 18px; background-color: #1e874b; color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px;" onmouseover="this.style.backgroundColor='#166838'" onmouseout="this.style.backgroundColor='#1e874b'">
+                    Gửi yêu cầu đặt sân ➔
+                </button>
+
+            </form>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- CỘT PHẢI: LỊCH SỬ (FLEX: 4)                -->
+        <!-- ========================================== -->
+        <div style="flex: 4;">
+            <p style="color: #27ae60; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; margin: 0 0 5px 0;">Lịch sử</p>
+            <h2 style="color: #1a202c; font-size: 2rem; margin: 0 0 30px 0;">Đơn đặt sân của bạn</h2>
+
+            <div style="background: white; border-radius: 16px; padding: 50px 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.02); border: 1px solid #edf2f7;">
+                <div style="width: 60px; height: 60px; background: #fff5e6; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; border: 1px solid #ffe8cc;">
+                    <span style="font-size: 24px; color: #f39c12;">📋</span>
+                </div>
+                <p style="color: #718096; font-size: 1rem; margin: 0;">Chưa có đơn đặt sân nào</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- ẢO THUẬT CSS & LOGIC JAVASCRIPT BÊN DƯỚI -->
+<!-- ========================================== -->
+
+<style>
+    /* Ẩn radio button mặc định */
+    .payment-card input[type="radio"], 
+    .smart-btn input[type="radio"] { display: none; }
+
+    /* CSS cho hộp Phương thức thanh toán */
+    .payment-card .card-content {
+        display: flex; align-items: center; padding: 20px;
+        border: 2px solid #e2e8f0; border-radius: 12px; margin-bottom: 15px;
+        cursor: pointer; transition: all 0.2s ease; background: white;
+    }
+    .payment-card .icon-box {
+        width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; 
+        justify-content: center; font-size: 20px; margin-right: 20px;
+    }
+    .payment-card .text-info h4 { margin: 0 0 5px 0; color: #2d3748; font-size: 1.05rem; }
+    .payment-card .text-info p { margin: 0; color: #a0aec0; font-size: 0.85rem; }
+    .payment-card .check-circle {
+        margin-left: auto; width: 24px; height: 24px; border-radius: 50%; 
+        border: 2px solid #e2e8f0; display: flex; align-items: center; justify-content: center;
+    }
+    .payment-card input[type="radio"]:checked + .card-content { border-color: #27ae60; background-color: #f0fdf4; }
+    .payment-card input[type="radio"]:checked + .card-content .check-circle { border-color: #27ae60; background-color: #27ae60; }
+    .payment-card input[type="radio"]:checked + .card-content .check-circle::after { content: '✓'; color: white; font-weight: bold; font-size: 14px; }
+
+    /* CSS cho các nút Thời lượng & Giờ bắt đầu */
+    .smart-btn .btn-content {
+        padding: 15px 10px; text-align: center; border: 2px solid #e2e8f0; 
+        border-radius: 10px; cursor: pointer; transition: 0.2s; background: white; color: #2d3748;
+    }
+    .smart-btn input[type="radio"]:checked + .btn-content {
+        border-color: #27ae60; background-color: #f0fdf4; color: #27ae60;
+        box-shadow: 0 4px 10px rgba(39, 174, 96, 0.1);
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const hienThiGiaSan = document.getElementById('hienThiGiaSan');
+        const hienThiCoc = document.getElementById('hienThiCoc');
+        const inputGiaSan = document.getElementById('inputGiaSan');
+
+        const formatter = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
+
+        function calculateDynamicPrice() {
+            const selectedTime = document.querySelector('input[name="maKhungGio"]:checked');
+            const selectedDuration = document.querySelector('input[name="thoiLuong"]:checked');
+            
+            if(selectedTime && selectedDuration) {
+                const basePricePerHour = parseInt(selectedTime.getAttribute('data-baseprice')); 
+                const duration = parseFloat(selectedDuration.getAttribute('data-duration')); 
+                
+                const totalPrice = basePricePerHour * duration;
+                const deposit = totalPrice / 2; 
+
+                hienThiGiaSan.innerText = formatter.format(totalPrice);
+                hienThiCoc.innerText = formatter.format(deposit);
+                
+                inputGiaSan.value = totalPrice;
+            }
+        }
+
+        // Lắng nghe sự kiện thay đổi
+        document.body.addEventListener('change', function(e) {
+            if(e.target.name === 'maKhungGio' || e.target.name === 'thoiLuong') {
+                calculateDynamicPrice();
+            }
+        });
+
+        // Khởi chạy tính toán lần đầu
+        calculateDynamicPrice();
+    });
+</script>

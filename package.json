@@ -1,0 +1,31 @@
+{
+  "name": "football-booking",
+  "version": "1.0.0",
+  "description": "Hệ thống đặt sân bóng - Bài tập lớn của Đào Quang Trung",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "watch": "sass --watch public/scss:public/css",
+    "start": "nodemon --inspect app.js"
+  },
+  "keywords": [
+    "football",
+    "booking",
+    "nodejs",
+    "express"
+  ],
+  "author": "Quang Trung",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-handlebars": "^7.1.2",
+    "mssql": "^10.0.2"
+  },
+  "devDependencies": {
+    "express-session": "^1.19.0",
+    "nodemon": "^3.1.0",
+    "sass": "^1.75.0"
+  }
+}

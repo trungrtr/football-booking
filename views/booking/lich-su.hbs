@@ -1,0 +1,80 @@
+<div class="booking-history-container" style="max-width: 1200px; margin: 40px auto; padding: 0 20px; font-family: 'Segoe UI', sans-serif;">
+
+    <!-- Thông báo thành công -->
+    {{#if success}}
+    <div class="alert alert-success" style="background: #d4edda; border: 1px solid #c3e6cb; border-radius: 8px; padding: 15px 20px; margin-bottom: 20px; color: #155724;">
+        <strong>✅ Đặt sân thành công!</strong> Đơn đặt sân của bạn đã được ghi nhận.
+    </div>
+    {{/if}}
+
+    <div class="history-header" style="margin-bottom: 30px;">
+        <h2 style="color: #2c3e50; font-size: 1.8rem; margin: 0 0 10px 0;">📜 Lịch sử đặt sân của bạn</h2>
+        <p style="color: #7f8c8d; margin: 0;">Xem và quản lý các đơn đặt sân của bạn</p>
+    </div>
+
+    <!-- Danh sách đơn đặt sân -->
+    {{#if danhSachDatSan}}
+    <div class="booking-list" style="display: grid; gap: 20px;">
+        {{#each danhSachDatSan}}
+        <div class="booking-card" style="background: white; border: 1px solid #eee; border-radius: 12px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: all 0.3s;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px;">
+                <div>
+                    <h3 style="margin: 0 0 5px 0; color: #2c3e50; font-size: 1.2rem;">{{this.TenSan}}</h3>
+                    <p style="margin: 0; color: #7f8c8d; font-size: 0.9rem;">Mã đơn: #{{this.MaDon}}</p>
+                </div>
+                <span class="status-badge" style="padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; background: {{#if (eq this.TrangThaiDon 'ChoThanhToan')}}#fff3cd; color: #856404;{{else}}{{#if (eq this.TrangThaiDon 'DaThanhToan')}}#d4edda; color: #155724;{{else}}{{#if (eq this.TrangThaiDon 'DaHuy')}}#f8d7da; color: #721c24;{{else}}#e2e3e5; color: #383d41;{{/if}}{{/if}}{{/if}};">
+                    {{this.TrangThaiDon}}
+                </span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                <div>
+                    <p style="margin: 0 0 5px 0; color: #7f8c8d; font-size: 0.85rem;">📅 Ngày đá</p>
+                    <strong style="color: #2c3e50;">{{this.NgayDat}}</strong>
+                </div>
+                <div>
+                    <p style="margin: 0 0 5px 0; color: #7f8c8d; font-size: 0.85rem;">🕒 Giờ</p>
+                    <strong style="color: #2c3e50;">{{this.GioBatDau}} - {{this.GioKetThuc}}</strong>
+                </div>
+                <div>
+                    <p style="margin: 0 0 5px 0; color: #7f8c8d; font-size: 0.85rem;">💰 Tổng tiền</p>
+                    <strong style="color: #27ae60; font-size: 1.1rem;">{{this.TongTien}}đ</strong>
+                </div>
+                <div>
+                    <p style="margin: 0 0 5px 0; color: #7f8c8d; font-size: 0.85rem;">📝 Ngày tạo</p>
+                    <strong style="color: #2c3e50;">{{this.NgayTaoDon}}</strong>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid #eee; padding-top: 15px; display: flex; gap: 10px;">
+                <button style="flex: 1; padding: 10px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 500;">Xem chi tiết</button>
+                {{#if (eq this.TrangThaiDon 'ChoThanhToan')}}
+                <button style="flex: 1; padding: 10px; background: #e74c3c; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 500;">Hủy đơn</button>
+                {{/if}}
+            </div>
+        </div>
+        {{/each}}
+    </div>
+    {{else}}
+    <!-- Chưa có đơn đặt sân nào -->
+    <div class="no-bookings" style="text-align: center; padding: 60px 20px; background: white; border-radius: 12px; border: 2px dashed #eee;">
+        <div style="font-size: 4rem; margin-bottom: 20px;">📭</div>
+        <h3 style="color: #2c3e50; margin: 0 0 10px 0;">Bạn chưa có đơn đặt sân nào</h3>
+        <p style="color: #7f8c8d; margin: 0 0 20px 0;">Hãy đặt sân đầu tiên của bạn ngay!</p>
+        <a href="/booking" style="display: inline-block; padding: 12px 30px; background: #27ae60; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Đặt sân ngay</a>
+    </div>
+    {{/if}}
+</div>
+
+<style>
+.booking-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+    .booking-list {
+        grid-template-columns: 1fr;
+    }
+}
+</style>

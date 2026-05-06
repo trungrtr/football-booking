@@ -1,0 +1,183 @@
+<!-- Footer MVP cho Khách Hàng -->
+<footer class="site-footer">
+    <!-- Main Footer -->
+    <div class="footer-main">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- About Section -->
+                <div class="footer-section footer-about">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <div class="footer-logo-text">
+                            <span class="footer-logo-name">MVP Booking</span>
+                            <span class="footer-logo-tagline">Đặt sân bóng online</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Hệ thống đặt sân bóng hàng đầu Việt Nam. Chúng tôi cung cấp giải pháp đặt sân nhanh chóng, tiện lợi và an toàn.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="footer-social-link" title="Zalo">
+                            <i class="fas fa-comment-dots"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links cho Khách Hàng -->
+                <div class="footer-section footer-links">
+                    <h3 class="footer-title">Liên kết nhanh</h3>
+                    <ul class="footer-links-list">
+                        <li>
+                            <a href="/" class="footer-link">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Trang chủ</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/san-bong" class="footer-link">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Danh sách sân</span>
+                            </a>
+                        </li>
+                        {{#if user}}
+                            <li>
+                                <a href="/booking" class="footer-link">
+                                    <i class="fas fa-chevron-right"></i>
+                                    <span>Đặt sân</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/lich-su-dat-san" class="footer-link">
+                                    <i class="fas fa-chevron-right"></i>
+                                    <span>Lịch sử đặt sân</span>
+                                </a>
+                            </li>
+                        {{/if}}
+                        <li>
+                            <a href="/ho-tro" class="footer-link">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Hỗ trợ</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Dịch vụ Khách Hàng -->
+                <div class="footer-section footer-services">
+                    <h3 class="footer-title">Dịch vụ khách hàng</h3>
+                    <ul class="footer-links-list">
+                        {{#if user}}
+                            <li>
+                                <a href="/booking" class="footer-link">
+                                    <i class="fas fa-chevron-right"></i>
+                                    <span>Đặt sân nhanh</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/lich-su-dat-san" class="footer-link">
+                                    <i class="fas fa-chevron-right"></i>
+                                    <span>Quản lý đặt sân</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/tai-khoan" class="footer-link">
+                                    <i class="fas fa-chevron-right"></i>
+                                    <span>Cập nhật thông tin</span>
+                                </a>
+                            </li>
+                        {{else}}
+                            <li>
+                                <a href="/dang-ky" class="footer-link">
+                                    <i class="fas fa-chevron-right"></i>
+                                    <span>Đăng ký tài khoản</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/dang-nhap" class="footer-link">
+                                    <i class="fas fa-chevron-right"></i>
+                                    <span>Đăng nhập</span>
+                                </a>
+                            </li>
+                        {{/if}}
+                        <li>
+                            <a href="/chinh-sach-huy" class="footer-link">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Chính sách hủy</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/huong-dan" class="footer-link">
+                                <i class="fas fa-chevron-right"></i>
+                                <span>Hướng dẫn đặt sân</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-section footer-contact">
+                    <h3 class="footer-title">Liên hệ</h3>
+                    <ul class="footer-contact-list">
+                        <li class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="footer-contact-text">
+                                <span class="footer-contact-label">Địa chỉ:</span>
+                                <span class="footer-contact-value">123 Đường ABC, Quận XYZ, TP. Hồ Chí Minh</span>
+                            </div>
+                        </li>
+                        <li class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="footer-contact-text">
+                                <span class="footer-contact-label">Hotline:</span>
+                                <span class="footer-contact-value">1900 1234</span>
+                            </div>
+                        </li>
+                        <li class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="footer-contact-text">
+                                <span class="footer-contact-label">Email:</span>
+                                <span class="footer-contact-value">support@mvpbooking.vn</span>
+                            </div>
+                        </li>
+                        <li class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="footer-contact-text">
+                                <span class="footer-contact-label">Giờ làm việc:</span>
+                                <span class="footer-contact-value">24/7</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="footer-bottom-content">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 MVP Booking. Tất cả quyền được bảo lưu.</p>
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="/chinh-sach-bao-mat" class="footer-bottom-link">Chính sách bảo mật</a>
+                    <a href="/dieu-khoan-su-dung" class="footer-bottom-link">Điều khoản sử dụng</a>
+                    <a href="/cau-hoi-thuong-gap" class="footer-bottom-link">Câu hỏi thường gặp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

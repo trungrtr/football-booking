@@ -1,0 +1,37 @@
+<!-- Manager Header -->
+<header class="manager-header">
+    <div class="manager-header-content">
+        <!-- Logo và Breadcrumb -->
+        <div class="manager-header-left">
+            <div class="manager-logo">
+                <i class="fas fa-building"></i>
+                <span>MVP Manager</span>
+            </div>
+            {{#if (neq title 'Dashboard - MVP Manager')}}
+                <div class="manager-breadcrumb">
+                    <a href="/manager/dashboard" class="breadcrumb-item">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Quay lại Dashboard</span>
+                    </a>
+                </div>
+            {{/if}}
+        </div>
+
+        <!-- User Actions -->
+        <div class="manager-user-actions">
+            <div class="manager-user-info">
+                <div class="manager-user-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="manager-user-details">
+                    <span class="manager-user-name">{{user.HoTen}}</span>
+                    <span class="manager-user-role">{{user.VaiTro}}</span>
+                </div>
+            </div>
+            <a href="/dang-xuat" class="manager-logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Đăng xuất</span>
+            </a>
+        </div>
+    </div>
+</header>

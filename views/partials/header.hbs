@@ -1,0 +1,272 @@
+<!-- Header MVP cho Khách Hàng -->
+<header class="site-header">
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>Hotline: 1900 1234</span>
+                    </span>
+                    <span class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@alobooking.vn</span>
+                    </span>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Zalo">
+                        <i class="fas fa-comment-dots"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <a href="/" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-name">MVP Booking</span>
+                        <span class="logo-tagline">Đặt sân bóng online</span>
+                    </div>
+                </a>
+
+                <!-- Navigation Links cho Khách Hàng -->
+                <ul class="nav-links">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link {{#if (eq title 'Trang chủ - MVP Booking')}}active{{/if}}">
+                            <i class="fas fa-home"></i>
+                            <span>Trang chủ</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/" class="nav-link {{#if (eq title 'Danh sách sân - MVP Booking')}}active{{/if}}">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Danh sách sân</span>
+                        </a>
+                    </li>
+                    {{#if user}}
+                        <li class="nav-item">
+                            <a href="/booking" class="nav-link {{#if (eq title 'Đặt sân - MVP Booking')}}active{{/if}}">
+                                <i class="fas fa-calendar-plus"></i>
+                                <span>Đặt sân</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/lich-su-dat-san" class="nav-link {{#if (eq title 'Lịch sử đặt sân - MVP Booking')}}active{{/if}}">
+                                <i class="fas fa-history"></i>
+                                <span>Lịch sử</span>
+                            </a>
+                        </li>
+                    {{/if}}
+                    <li class="nav-item">
+                        <a href="/ho-tro" class="nav-link {{#if (eq title 'Hỗ trợ - MVP Booking')}}active{{/if}}">
+                            <i class="fas fa-headset"></i>
+                            <span>Hỗ trợ</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- User Actions -->
+                <div class="user-actions">
+                    {{#if user}}
+                        <div class="user-menu">
+                            <button class="user-menu-btn" id="userMenuBtn">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <span class="user-name">{{user.HoTen}}</span>
+                                <i class="fas fa-chevron-down dropdown-icon"></i>
+                            </button>
+                            <div class="user-dropdown" id="userDropdown">
+                                <div class="dropdown-header">
+                                    <div class="dropdown-user-info">
+                                        <span class="dropdown-user-name">{{user.HoTen}}</span>
+                                        <span class="dropdown-user-role">{{user.VaiTro}}</span>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a href="/tai-khoan" class="dropdown-item">
+                                            <i class="fas fa-user-circle"></i>
+                                            <span>Thông tin tài khoản</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/lich-su-dat-san" class="dropdown-item">
+                                            <i class="fas fa-history"></i>
+                                            <span>Lịch sử đặt sân</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/booking" class="dropdown-item">
+                                            <i class="fas fa-calendar-plus"></i>
+                                            <span>Đặt sân mới</span>
+                                        </a>
+                                    </li>
+                                    {{#if (or (eq user.VaiTro 'Quản trị viên') (eq user.VaiTro 'Admin'))}}
+                                        <li class="dropdown-divider"></li>
+                                        <li>
+                                            <a href="/admin/dashboard" class="dropdown-item">
+                                                <i class="fas fa-cog"></i>
+                                                <span>Quản trị hệ thống</span>
+                                            </a>
+                                        </li>
+                                    {{/if}}
+                                    {{#if (eq user.VaiTro 'Quản lý cơ sở')}}
+                                        <li class="dropdown-divider"></li>
+                                        <li>
+                                            <a href="/manager/dashboard" class="dropdown-item">
+                                                <i class="fas fa-building"></i>
+                                                <span>Quản lý cơ sở</span>
+                                            </a>
+                                        </li>
+                                    {{/if}}
+                                    <li class="dropdown-divider"></li>
+                                    <li>
+                                        <a href="/dang-xuat" class="dropdown-item dropdown-item-danger">
+                                            <i class="fas fa-sign-out-alt"></i>
+                                            <span>Đăng xuất</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    {{else}}
+                        <div class="auth-buttons">
+                            <a href="/dang-nhap" class="btn btn-outline">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span>Đăng nhập</span>
+                            </a>
+                            <a href="/dang-ky" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Đăng ký</span>
+                            </a>
+                        </div>
+                    {{/if}}
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <div class="mobile-logo">
+                    <i class="fas fa-futbol"></i>
+                    <span>MVP Booking</span>
+                </div>
+                <button class="mobile-menu-close" id="mobileMenuClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul class="mobile-nav-links">
+                <li>
+                    <a href="/" class="mobile-nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Trang chủ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/san-bong" class="mobile-nav-link">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Danh sách sân</span>
+                    </a>
+                </li>
+                {{#if user}}
+                    <li>
+                        <a href="/booking" class="mobile-nav-link">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Đặt sân</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/lich-su-dat-san" class="mobile-nav-link">
+                            <i class="fas fa-history"></i>
+                            <span>Lịch sử đặt sân</span>
+                        </a>
+                    </li>
+                {{/if}}
+                <li>
+                    <a href="/ho-tro" class="mobile-nav-link">
+                        <i class="fas fa-headset"></i>
+                        <span>Hỗ trợ</span>
+                    </a>
+                </li>
+            </ul>
+            {{#if user}}
+                <div class="mobile-user-section">
+                    <div class="mobile-user-info">
+                        <div class="mobile-user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="mobile-user-details">
+                            <span class="mobile-user-name">{{user.HoTen}}</span>
+                            <span class="mobile-user-role">{{user.VaiTro}}</span>
+                        </div>
+                    </div>
+                    <div class="mobile-user-actions">
+                        <a href="/tai-khoan" class="mobile-user-action">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Thông tin tài khoản</span>
+                        </a>
+                        <a href="/lich-su-dat-san" class="mobile-user-action">
+                            <i class="fas fa-history"></i>
+                            <span>Lịch sử đặt sân</span>
+                        </a>
+                        <a href="/booking" class="mobile-user-action">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Đặt sân mới</span>
+                        </a>
+                        {{#if (or (eq user.VaiTro 'Quản trị viên') (eq user.VaiTro 'Admin'))}}
+                            <a href="/admin/dashboard" class="mobile-user-action">
+                                <i class="fas fa-cog"></i>
+                                <span>Quản trị hệ thống</span>
+                            </a>
+                        {{/if}}
+                        {{#if (eq user.VaiTro 'Quản lý cơ sở')}}
+                            <a href="/manager/dashboard" class="mobile-user-action">
+                                <i class="fas fa-building"></i>
+                                <span>Quản lý cơ sở</span>
+                            </a>
+                        {{/if}}
+                        <a href="/dang-xuat" class="mobile-user-action mobile-user-action-danger">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Đăng xuất</span>
+                        </a>
+                    </div>
+                </div>
+            {{else}}
+                <div class="mobile-auth-section">
+                    <a href="/dang-nhap" class="btn btn-outline btn-block">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Đăng nhập</span>
+                    </a>
+                    <a href="/dang-ky" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Đăng ký</span>
+                    </a>
+                </div>
+            {{/if}}
+        </div>
+    </div>
+</header>

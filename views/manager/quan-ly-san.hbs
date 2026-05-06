@@ -1,0 +1,43 @@
+<!-- Manager Header -->
+{{> manager-header}}
+
+<div style="padding: 30px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <h2 style="color: #2c3e50; margin: 0;">📋 Danh Sách Sân Bóng Của Cơ Sở</h2>
+        <button style="background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold;">+ Thêm Sân Mới</button>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; background: white; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-radius: 10px; overflow: hidden;">
+        <thead>
+            <tr style="background: #34495e; color: white; text-align: left;">
+                <th style="padding: 15px;">Mã Sân</th>
+                <th style="padding: 15px;">Tên Sân</th>
+                <th style="padding: 15px;">Cơ Sở</th>
+                <th style="padding: 15px;">Loại Sân</th>
+                <th style="padding: 15px;">Trạng Thái</th>
+                <th style="padding: 15px; text-align: center;">Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each fields}}
+            <tr style="border-bottom: 1px solid #eee; transition: 0.3s;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor='transparent'">
+                <td style="padding: 15px; font-weight: bold; color: #7f8c8d;">{{this.MaSan}}</td>
+                <td style="padding: 15px; color: #2980b9; font-weight: 600;">{{this.TenSan}}</td>
+                <td style="padding: 15px;">{{this.TenCoSo}}</td>
+                <td style="padding: 15px;"><span style="background: #ebf5fb; color: #2e86c1; padding: 4px 8px; border-radius: 4px; font-size: 12px;">{{this.TenLoaiSan}}</span></td>
+                <td style="padding: 15px;">
+                    {{#if (eq this.TrangThai 'HoatDong')}}
+                        <span style="color: #27ae60; font-weight: bold;">● Đang hoạt động</span>
+                    {{else}}
+                        <span style="color: #e74c3c; font-weight: bold;">● Bảo trì</span>
+                    {{/if}}
+                </td>
+                <td style="padding: 15px; text-align: center;">
+                    <button style="border: none; background: #f39c12; color: white; padding: 5px 10px; border-radius: 3px; cursor: pointer; margin-right: 5px;">Sửa</button>
+                    <button style="border: none; background: #e74c3c; color: white; padding: 5px 10px; border-radius: 3px; cursor: pointer;">Xóa</button>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
